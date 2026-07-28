@@ -10,8 +10,8 @@ import castle from "../assets/castle.png";
 import title from "../assets/title.png";
 
 function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("alma.lawson@example.com");
+  const [password, setPassword] = useState("password123");
   const [showPassword, setShowPassword] = useState(false);
 
   const navigate = useNavigate(); // 2. Initialize hook
@@ -84,6 +84,7 @@ function Login() {
                 <button
                   type="button"
                   onClick={() => setEmail("")}
+                  aria-label="Clear email input"
                   className="absolute right-3.5 hover:opacity-80 transition-opacity"
                 >
                   <img src={cross} alt="Clear" className="h-3 w-3" />
@@ -114,6 +115,7 @@ function Login() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
                 className="absolute right-3.5 hover:opacity-80 transition-opacity"
               >
                 <img src={view} alt="Toggle visibility" className="h-3.5 w-3.5" />
