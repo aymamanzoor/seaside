@@ -12,7 +12,7 @@ function Table({ searchTerm = "", statusFilter = "All" }) {
       id: 1,
       logo: logo1,
       name: "Equinox",
-      email: "equinox23@gmail.com",
+      email: "guyhawkins2@gmail.com",
       contact: "Esther Howard",
       number: "(219) 555-0114",
       status: "Active",
@@ -21,7 +21,7 @@ function Table({ searchTerm = "", statusFilter = "All" }) {
       id: 2,
       logo: logo2,
       name: "Ventana Culinaria",
-      email: "ventana56@yahoo.com",
+      email: "guyhawkins2@gmail.com",
       contact: "Cameron Williamson",
       number: "(303) 555-0105",
       status: "Blocked",
@@ -30,7 +30,7 @@ function Table({ searchTerm = "", statusFilter = "All" }) {
       id: 3,
       logo: logo4,
       name: "zakkanoya",
-      email: "guyhaxks34@gmail.com",
+      email: "guyhawkins2@gmail.com",
       contact: "Jenny Wilson",
       number: "(225) 555-0118",
       status: "Active",
@@ -39,7 +39,7 @@ function Table({ searchTerm = "", statusFilter = "All" }) {
       id: 4,
       logo: logo5,
       name: "IKEA",
-      email: "gayhawkingh12@gmail.com",
+      email: "guyhawkins2@gmail.com",
       contact: "Floyd Miles",
       number: "(270) 555-0117",
       status: "Blocked",
@@ -68,7 +68,7 @@ function Table({ searchTerm = "", statusFilter = "All" }) {
     );
   };
 
-  // Filter dataset by search term AND navbar dropdown selection
+  // Filter dataset by search term AND status dropdown selection
   const filteredData = tableData.filter((item) => {
     // Status check
     const matchesStatus =
@@ -87,35 +87,38 @@ function Table({ searchTerm = "", statusFilter = "All" }) {
   });
 
   return (
-    <div className="w-full bg-white rounded-3xl shadow-lg overflow-hidden flex flex-col h-full">
+    <div className="w-full bg-white rounded-3xl shadow-sm overflow-hidden flex flex-col h-full border border-gray-100">
       <div className="overflow-x-auto overflow-y-auto flex-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
         <table className="w-full text-left border-collapse min-w-[700px]">
-          {/* Table Header */}
+          {/* Table Header matching design */}
           <thead>
-            <tr className="bg-[#F8F9FA] border-b border-gray-100 text-gray-800 sticky top-0 bg-white z-10">
-              <th className="py-6 px-8 font-Lato font-bold text-xl sm:text-2xl">
+            <tr className="bg-[#F4F5F7] text-gray-900 sticky top-0 z-10">
+              <th className="py-5 px-8 font-Lato font-medium text-lg sm:text-xl align-middle">
                 Business Name
               </th>
-              <th className="py-6 px-6 font-Lato font-bold text-xl sm:text-2xl">
+              <th className="py-5 px-6  font-Lato font-medium text-lg sm:text-xl  align-middle">
                 Contact Name
               </th>
-              <th className="py-6 px-6 font-Lato font-bold text-xl sm:text-2xl">
+              <th className="py-5 px-6 font-Lato font-medium text-lg sm:text-xl  align-middle">
                 Phone Number
               </th>
-              <th className="py-6 px-8 font-Lato font-bold text-xl sm:text-2xl text-center">
+              <th className="py-5 px-8 font-Lato font-medium text-lg sm:text-xl text-center  align-middle">
                 Status
               </th>
             </tr>
           </thead>
 
-          {/* Table Body */}
-          <tbody className="divide-y divide-gray-100">
+          {/* Table Body with clear row borders */}
+          <tbody className="bg-white">
             {filteredData.length > 0 ? (
               filteredData.map((row) => (
-                <tr key={row.id} className="hover:bg-gray-50/60 transition-colors">
+                <tr
+                  key={row.id}
+                  className="border-b border-gray-200/60 last:border-b-0 hover:bg-gray-50/50 transition-colors"
+                >
                   <td className="py-5 px-8">
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center bg-gray-50 border border-gray-100 shrink-0 shadow-sm">
+                      <div className="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center bg-gray-50 border border-gray-100 shrink-0 shadow-2xs">
                         <img
                           src={row.logo}
                           alt={`${row.name} logo`}
@@ -133,11 +136,11 @@ function Table({ searchTerm = "", statusFilter = "All" }) {
                     </div>
                   </td>
 
-                  <td className="py-5 px-6 font-Lato text-gray-700 text-base font-medium">
+                  <td className="py-5 px-6 text-gray-800 text-sm font-medium">
                     {row.contact}
                   </td>
 
-                  <td className="py-5 px-6 font-Lato text-gray-700 text-base font-medium">
+                  <td className="py-5 px-6 text-gray-800 text-sm font-medium">
                     {row.number}
                   </td>
 
@@ -145,13 +148,13 @@ function Table({ searchTerm = "", statusFilter = "All" }) {
                     <button
                       type="button"
                       onClick={() => toggleStatus(row.id)}
-                      className={`inline-block w-24 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+                      className={`inline-block w-22 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                         row.status === "Active"
-                          ? "bg-[#E8F8D8] text-[#82C43C] border-[#82C43C] hover:bg-[#dff5cb]"
+                          ? "bg-[#EBF7D4] text-[#8CC63F] border-[#8CC63F] hover:bg-[#e2f3c3]"
                           : "bg-[#FFEBEB] text-[#FF5B5B] border-[#FF5B5B] hover:bg-[#ffdcdc]"
                       }`}
                     >
-                      {row.status}
+                      {row.status === "Blocked" ? "Block" : "Active"}
                     </button>
                   </td>
                 </tr>
