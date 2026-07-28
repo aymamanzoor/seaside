@@ -8,7 +8,6 @@ import VouchersPage from "./pages/VouchersPage";
 // Other Pages
 import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
-import Vouchers from "./pages/Vouchers";
 import Packages from "./pages/Packages";
 import Revenue from "./pages/Revenue";
 
